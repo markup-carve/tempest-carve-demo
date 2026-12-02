@@ -1,0 +1,43 @@
+= Carve 0.2 syntax
+
+{$release}: 0.2.0
+
+{$project}: Carve
+
+{{ $project }} {{ $release }} is out.
+
+== Snippets
+
+A definition line names a value once and renders nothing. Each use repeats it, inside a paragraph or alone on its line:
+
+{{ $release }}
+
+== Leaf extension line
+
+::badge[New]{.demo}
+
+::youtube[dQw4w9WgXcQ]{title=Demo}
+
+Without a registered handler, a leaf extension line renders a div with the `ext-NAME` class.
+
+== Typed metadata blocks
+
+---yaml
+audience: framework users
+---
+
+---toml
+owner = "docs"
+---
+
+---json
+{"draft": false}
+---
+
+The three metadata blocks above render nothing. They stay in the tree as `frontmatter` nodes.
+
+== Glued div name
+
+:::note
+`:::note` opens the same admonition as `::: note`. `carve fmt` writes the spaced form.
+:::

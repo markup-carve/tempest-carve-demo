@@ -38,6 +38,7 @@ by GitHub Actions.
 |---|---|
 | `/` Showcase | The `<x-carve>` component; the four profiles side by side; HTML, Markdown, plain text and ANSI from one source; `renderWithReport()` warnings, profile violations and bounded losses; database-backed includes through a container-injected resolver (relative nested rows, `@shift:auto`, a CSV include narrowed with `@rows` and `@cols`, dependency tracking, revision-aware caching); source lines; Tempest Cache |
 | `/extensions` | Extensions given as an engine definition (`Navigation::headingNumbers()`), a container-resolved class (`App\Carve\DisclosureExtensions`), and the adapter names `tabs`, `mermaid`, `plantuml`, `fenced_render`, `wikilinks` and `tempest_highlight`; a `WikiLinkUrlTemplate` URL generator; `smartTypography`, `sourceLines`, `sections`, `mode`, `rawHtml`, `urlPolicy` and every `headingIds` value before and after; a per-call profile; `namedRenderers`; a host `text` writer in `writers` |
+| `/syntax` | The late Carve 0.2 syntax: snippets, the leaf extension line, typed metadata blocks and the glued div name `:::note` |
 | `/authoring` | `lint()` and `lintIncluded()`; `format()` with and without `alignTables`; `fromHtml()` and `fromMarkdown()`; the `ValidCarve` rule; a `CarveContent` model property; `strictLosses`; `IncludeOptions` depth, byte and warning limits with `suppressedWarnings` |
 | `/console` | Live runs of `carve:render`, `carve:lint`, `carve:fmt` and `carve:convert` |
 
