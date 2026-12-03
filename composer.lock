@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "223df6e3dcef54c0dff5f3ded018f093",
+    "content-hash": "7d5f0f0e0344a11ca4c4001626f40fe2",
     "packages": [
         {
             "name": "composer/semver",
@@ -1126,8 +1126,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-01T12:13:14+00:00",
-            "published-time": "2026-12-01T12:13:25+00:00"
+            "time": "2026-12-01T12:13:14+00:00"
         },
         {
             "name": "league/config",
@@ -1471,12 +1470,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/carve-php.git",
-                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746"
+                "reference": "0d2e56c680fffccfc5b9fc12052344b61d36f01e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/eef7a32857f5308b73c9ff724feae9969a18f746",
-                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746",
+                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/0d2e56c680fffccfc5b9fc12052344b61d36f01e",
+                "reference": "0d2e56c680fffccfc5b9fc12052344b61d36f01e",
                 "shasum": ""
             },
             "require": {
@@ -1544,8 +1543,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T23:23:05+00:00",
-            "published-time": "2026-12-02T23:23:11+00:00"
+            "time": "2026-12-03T22:15:19+00:00"
         },
         {
             "name": "markup-carve/tempest-carve",
@@ -1553,17 +1551,17 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/tempest-carve.git",
-                "reference": "20fb77900165af685443e1fc2f5d9f6b576349ad"
+                "reference": "ed502e3a1e0fba87fad8343be632a328326281d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/tempest-carve/zipball/20fb77900165af685443e1fc2f5d9f6b576349ad",
-                "reference": "20fb77900165af685443e1fc2f5d9f6b576349ad",
+                "url": "https://api.github.com/repos/markup-carve/tempest-carve/zipball/ed502e3a1e0fba87fad8343be632a328326281d2",
+                "reference": "ed502e3a1e0fba87fad8343be632a328326281d2",
                 "shasum": ""
             },
             "require": {
-                "league/commonmark": "^2.9.2",
-                "markup-carve/carve-php": "dev-main#e8bca22808e43a2ca75b3bf46006b716db3f7f34",
+                "league/commonmark": "^2.10.10",
+                "markup-carve/carve-php": "dev-main#0d2e56c680fffccfc5b9fc12052344b61d36f01e",
                 "php": "^8.5",
                 "tempest/cache": "^3.19",
                 "tempest/console": "^3.19",
@@ -1572,7 +1570,7 @@
                 "tempest/view": "^3.19"
             },
             "require-dev": {
-                "markup-carve/tempest-highlight-carve": "dev-main#e9e2d8ad81dba284581ca941bee953045ae1041e",
+                "markup-carve/tempest-highlight-carve": "dev-main#c09cc93bc99f39929792a8526fe01309f8f23ce4",
                 "php-collective/code-sniffer": "^0.6.8",
                 "phpstan/phpstan": "^2.2",
                 "phpunit/phpunit": "^12.5",
@@ -1622,8 +1620,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T22:09:53+00:00",
-            "published-time": "2026-12-02T22:09:59+00:00"
+            "time": "2026-12-03T22:24:10+00:00"
         },
         {
             "name": "monolog/monolog",
