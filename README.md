@@ -52,8 +52,7 @@ deployment. `content/samples/` holds deliberately non-canonical input for the
 lint, format and import demos.
 
 The `main` branch runs Carve 0.2: `tempest-carve` from its `main` branch and
-`carve-php` pinned to a `main` commit. The `0.1` branch keeps the Carve 0.1
-demo.
+`carve-php` pinned to a `main` commit.
 
 ## Quality
 
