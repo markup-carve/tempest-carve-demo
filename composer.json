@@ -7,9 +7,9 @@
         "ext-pdo": "*",
         "ext-pdo_sqlite": "*",
         "php": "^8.5",
-        "markup-carve/tempest-carve": "dev-main",
+        "markup-carve/tempest-carve": "^0.2.0",
         "tempest/framework": "^3.0",
-        "markup-carve/carve-php": "dev-main#0d2e56c680fffccfc5b9fc12052344b61d36f01e"
+        "markup-carve/carve-php": "^0.2.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.5.8",
