@@ -51,8 +51,7 @@ the include resolver, so the include example also works during static
 deployment. `content/samples/` holds deliberately non-canonical input for the
 lint, format and import demos.
 
-The `main` branch runs Carve 0.2: `tempest-carve` from its `main` branch and
-`carve-php` pinned to a `main` commit.
+The demo runs on the released tempest-carve 0.2 and carve-php 0.2.
 
 ## Quality
 

@@ -136,7 +136,7 @@ final readonly class ExtensionsController
         $source = 'See :wiki[Getting Started] and :wiki[Release Notes#upgrading|the upgrade notes].';
         $wikilinks = new ExtensionFactory()->create([
             'type' => 'wikilinks',
-            'url_generator' => (new WikiLinkUrlTemplate('https://docs.example.org/{page}.html'))(...),
+            'url_generator' => new WikiLinkUrlTemplate('https://docs.example.org/{page}.html')(...),
         ]);
 
         return [
