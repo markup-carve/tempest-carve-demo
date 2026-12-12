@@ -6,6 +6,8 @@ namespace Tests;
 
 use App\ContentSnippetRepository;
 use App\DatabaseIncludeResolver;
+use MarkupCarve\Carve\Include\IncludeFailure;
+use MarkupCarve\Carve\Include\IncludeRequest;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -21,23 +23,23 @@ final class DatabaseIncludeResolverTest extends TestCase
     #[Test]
     public function resolvesRootedAndRelativeSnippets(): void
     {
-        $rooted = $this->resolver->resolve(['path' => '/handbook/overview', 'options' => [], 'budget' => 1000]);
-        $relative = $this->resolver->resolve(['path' => 'details', 'options' => [], 'from' => 'db:handbook/overview', 'budget' => 1000]);
+        $rooted = $this->resolver->resolve(new IncludeRequest('/handbook/overview', 1000));
+        $relative = $this->resolver->resolve(new IncludeRequest('details', 1000, from: 'db:handbook/overview'));
 
-        self::assertSame('db:handbook/overview', $rooted['id'] ?? null);
-        self::assertStringContainsString('= Database chapter', $rooted['text'] ?? '');
-        self::assertSame('db:handbook/details', $relative['id'] ?? null);
+        self::assertSame('db:handbook/overview', $rooted->id);
+        self::assertStringContainsString('= Database chapter', $rooted->text ?? '');
+        self::assertSame('db:handbook/details', $relative->id);
     }
 
     #[Test]
     public function normalizesPathsAndRejectsEscapes(): void
     {
-        $normalized = $this->resolver->resolve(['path' => './details', 'options' => [], 'from' => 'db:handbook/overview', 'budget' => 1000]);
-        $escaped = $this->resolver->resolve(['path' => '../../outside', 'options' => [], 'from' => 'db:handbook/overview', 'budget' => 1000]);
+        $normalized = $this->resolver->resolve(new IncludeRequest('./details', 1000, from: 'db:handbook/overview'));
+        $escaped = $this->resolver->resolve(new IncludeRequest('../../outside', 1000, from: 'db:handbook/overview'));
 
-        self::assertSame('db:handbook/details', $normalized['id'] ?? null);
-        self::assertSame(['error' => 'outside_root'], $escaped);
-        self::assertSame(['error' => 'not_found'], $this->resolver->resolve(['path' => '/missing', 'options' => [], 'budget' => 1000]));
+        self::assertSame('db:handbook/details', $normalized->id);
+        self::assertSame(IncludeFailure::OutsideRoot, $escaped->failure);
+        self::assertSame(IncludeFailure::NotFound, $this->resolver->resolve(new IncludeRequest('/missing', 1000))->failure);
     }
 
     #[Test]

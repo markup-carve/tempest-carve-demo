@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App;
 
+use LogicException;
+use MarkupCarve\Carve\Ast\Node\Heading;
+use MarkupCarve\Carve\Ast\Node\Paragraph;
+use MarkupCarve\Carve\Carve;
 use MarkupCarve\Tempest\CarveRenderer;
 use Tempest\Router\Get;
 use Tempest\Router\StaticPage;
@@ -22,11 +26,25 @@ final readonly class SyntaxController
     public function __invoke(): View
     {
         $source = Content::read('syntax.crv');
+        $tree = Carve::parse("= Release 0.2.1\n\nA *typed* tree.", positions: false);
+        [$heading, $paragraph] = $tree->children;
+        if (! $heading instanceof Heading || ! $paragraph instanceof Paragraph) {
+            throw new LogicException('The AST example must contain a heading and a paragraph.');
+        }
+        $ast = Carve::encodeTree($tree->withId('release-document')->withChildren([
+            $heading->withId('release-heading'),
+            $paragraph->withId('release-paragraph'),
+        ]));
 
         return view(
             'syntax.view.php',
             source: htmlspecialchars($source, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
             html: $this->carve->render($source),
+            ast: htmlspecialchars(
+                json_encode(json_decode($ast, true, 512, JSON_THROW_ON_ERROR), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                ENT_QUOTES | ENT_SUBSTITUTE,
+                'UTF-8',
+            ),
         );
     }
 }

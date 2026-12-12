@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App;
 
+use MarkupCarve\Carve\Include\IncludeFailure;
+use MarkupCarve\Carve\Include\IncludeRequest;
 use MarkupCarve\Carve\Include\IncludeResolver;
+use MarkupCarve\Carve\Include\IncludeResponse;
 use MarkupCarve\Tempest\IncludeCacheKeyProvider;
 
 final readonly class DatabaseIncludeResolver implements IncludeResolver, IncludeCacheKeyProvider
@@ -13,19 +16,17 @@ final readonly class DatabaseIncludeResolver implements IncludeResolver, Include
         private ContentSnippetRepository $snippets,
     ) {}
 
-    public function resolve(array $request): array
+    public function resolve(IncludeRequest $request): IncludeResponse
     {
-        $slug = $this->resolveSlug($request['path'], $request['from'] ?? null);
+        $slug = $this->resolveSlug($request->path, $request->from);
         if ($slug === null) {
-            return ['error' => 'outside_root'];
+            return new IncludeResponse(failure: IncludeFailure::OutsideRoot);
         }
         $snippet = $this->snippets->find($slug);
 
-        return (
-            $snippet === null
-                ? ['error' => 'not_found']
-                : ['text' => $snippet['body'], 'id' => 'db:' . $slug]
-        );
+        return $snippet === null
+            ? new IncludeResponse(failure: IncludeFailure::NotFound)
+            : new IncludeResponse(text: $snippet['body'], id: 'db:' . $slug);
     }
 
     public function includeCacheKey(array $dependencies): string

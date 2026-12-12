@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Carve\DisclosureExtensions;
 use App\Carve\ExcerptWriter;
 use App\DatabaseIncludeResolver;
+use MarkupCarve\Carve\Extension\Name;
 use MarkupCarve\Carve\Extension\Navigation;
 use MarkupCarve\Tempest\CarveConfig;
 use MarkupCarve\Tempest\CarveProfile;
@@ -21,11 +22,11 @@ return new CarveConfig(
     extensions: [
         Navigation::headingNumbers(),
         DisclosureExtensions::class,
-        'tabs',
-        'mermaid',
-        'plantuml',
-        ['type' => 'fenced_render', 'language' => 'graphviz'],
-        ['type' => 'wikilinks', 'url_template' => 'https://en.wikipedia.org/wiki/{page}'],
+        Name::Tabs,
+        Name::Mermaid,
+        Name::Plantuml,
+        ['type' => Name::FencedRender, 'language' => 'graphviz'],
+        ['type' => Name::Wikilinks, 'url_template' => 'https://en.wikipedia.org/wiki/{page}'],
         'tempest_highlight',
     ],
     cacheEnabled: true,
