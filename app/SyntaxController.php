@@ -40,11 +40,46 @@ final readonly class SyntaxController
             'syntax.view.php',
             source: htmlspecialchars($source, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
             html: $this->carve->render($source),
-            ast: htmlspecialchars(
-                json_encode(json_decode($ast, true, 512, JSON_THROW_ON_ERROR), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
-                ENT_QUOTES | ENT_SUBSTITUTE,
-                'UTF-8',
-            ),
+            ast: htmlspecialchars($this->prettyJson($ast), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
         );
+    }
+
+    private function prettyJson(string $json): string
+    {
+        $result = '';
+        $depth = 0;
+        $quoted = false;
+        $escaped = false;
+        for ($index = 0, $length = strlen($json); $index < $length; $index++) {
+            $char = $json[$index];
+            if ($quoted) {
+                $result .= $char;
+                if ($escaped) {
+                    $escaped = false;
+                } elseif ($char === '\\') {
+                    $escaped = true;
+                } elseif ($char === '"') {
+                    $quoted = false;
+                }
+
+                continue;
+            }
+            if ($char === '"') {
+                $quoted = true;
+                $result .= $char;
+            } elseif ($char === '{' || $char === '[') {
+                $result .= $char . "\n" . str_repeat('    ', max(0, ++$depth));
+            } elseif ($char === '}' || $char === ']') {
+                $result .= "\n" . str_repeat('    ', max(0, --$depth)) . $char;
+            } elseif ($char === ',') {
+                $result .= ",\n" . str_repeat('    ', max(0, $depth));
+            } elseif ($char === ':') {
+                $result .= ': ';
+            } else {
+                $result .= $char;
+            }
+        }
+
+        return $result;
     }
 }
