@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use MarkupCarve\Carve\Extension\Name;
 use MarkupCarve\Tempest\CarveConfig;
 use MarkupCarve\Tempest\CarveProfile;
 use MarkupCarve\Tempest\CarveRenderer;
@@ -135,7 +136,7 @@ final readonly class ExtensionsController
     {
         $source = 'See :wiki[Getting Started] and :wiki[Release Notes#upgrading|the upgrade notes].';
         $wikilinks = new ExtensionFactory()->create([
-            'type' => 'wikilinks',
+            'type' => Name::Wikilinks,
             'url_generator' => new WikiLinkUrlTemplate('https://docs.example.org/{page}.html')(...),
         ]);
 

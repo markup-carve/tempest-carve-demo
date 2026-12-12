@@ -13,7 +13,7 @@
         <div class="section-heading">
           <p class="eyebrow">01 · Extensions</p>
           <h2>Configured extensions <a class="section-copy-link" href="#extensions" data-copy-section-link aria-label="Copy link to Configured extensions">#</a></h2>
-          <p><code>app/carve.config.php</code> lists an engine definition (<code>Navigation::headingNumbers()</code>), a container-resolved class (<code>App\Carve\DisclosureExtensions</code> for <code>details</code> and <code>spoiler</code>), and the adapter names <code>tabs</code>, <code>mermaid</code>, <code>plantuml</code>, <code>fenced_render</code> with a <code>language</code>, <code>wikilinks</code> with a <code>url_template</code>, and <code>tempest_highlight</code>.</p>
+          <p><code>app/carve.config.php</code> lists an engine definition (<code>Navigation::headingNumbers()</code>), a container-resolved class (<code>App\Carve\DisclosureExtensions</code> for <code>details</code> and <code>spoiler</code>), enum entries such as <code>Name::Tabs</code> and <code>Name::Mermaid</code>, an enum <code>type</code> with options for <code>Name::FencedRender</code> and <code>Name::Wikilinks</code>, and <code>tempest_highlight</code>.</p>
         </div>
         <div class="output-grid">
           <article class="output-card"><span class="output-label">extensions.crv</span><div class="preformatted">{!! $source !!}</div></article>

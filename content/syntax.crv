@@ -1,6 +1,6 @@
-= Carve 0.2 syntax
+= Carve 0.2.1 syntax
 
-{$release}: 0.2.0
+{$release}: 0.2.1
 
 {$project}: Carve
 
@@ -41,3 +41,7 @@ The three metadata blocks above render nothing. They stay in the tree as `frontm
 :::note
 `:::note` opens the same admonition as `::: note`. `carve fmt` writes the spaced form.
 :::
+
+== Smart punctuation
+
+Short arrows -> and <- stay literal. Smart typography converts -->, ==> and <==> to glyphs. Code spans preserve the literal text `-->`, `==>`, `<==>` and `<=>`.

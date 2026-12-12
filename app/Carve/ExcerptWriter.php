@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Carve;
 
+use MarkupCarve\Carve\Ast\Node;
+use MarkupCarve\Carve\Ast\Node\Document;
+use MarkupCarve\Carve\Ast\Node\Section;
 use MarkupCarve\Carve\Carve;
-use MarkupCarve\Carve\Node;
+use MarkupCarve\Carve\Options;
 use MarkupCarve\Carve\Output\OutputWriter;
 
 /**
@@ -22,7 +25,7 @@ final readonly class ExcerptWriter implements OutputWriter
         return 'text';
     }
 
-    public function write(Node $tree, array $options = []): string
+    public function write(Document $tree, ?Options $options = null): string
     {
         $text = trim((string) preg_replace('/\s+/', ' ', implode(' ', $this->blocks($tree))));
 
@@ -32,11 +35,15 @@ final readonly class ExcerptWriter implements OutputWriter
     /**
      * @return list<string>
      */
-    private function blocks(Node $node): array
+    private function blocks(Document|Section $node): array
     {
         $texts = [];
-        foreach ($node->children ?? [] as $child) {
-            array_push($texts, ...$child->type === 'section' ? $this->blocks($child) : [Carve::plainText([$child])]);
+        foreach ($node->children as $child) {
+            if ($child instanceof Section) {
+                array_push($texts, ...$this->blocks($child));
+            } elseif ($child instanceof Node) {
+                $texts[] = Carve::plainText($child);
+            }
         }
 
         return $texts;
