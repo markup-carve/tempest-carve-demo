@@ -1,8 +1,8 @@
-<x-demo-page title="Carve 0.2.1 syntax · Tempest Carve" active="syntax" base="../">
+<x-demo-page title="Carve 0.2.2 syntax · Tempest Carve" active="syntax" base="../">
   <x-slot name="hero">
       <div class="hero-grid hero-grid-single">
         <div>
-          <p class="eyebrow">Carve 0.2.1 syntax and typed trees</p>
+          <p class="eyebrow">Carve 0.2.2 syntax and typed trees</p>
           <h1>Name it once.<br><em>Extend it on one line.</em></h1>
           <p class="lede">Snippets, leaf extension lines, typed metadata, smart punctuation and a contract 3.0 tree, rendered by the released <code>CarveRenderer</code>.</p>
         </div>

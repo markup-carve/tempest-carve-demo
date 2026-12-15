@@ -20,7 +20,7 @@ $html = $carve->render($source);
 <script>alert('This is escaped, never executed')</script>
 ```
 
-== Carve 0.2.1 syntax
+== Carve 0.2.2 syntax
 
 |={<} Feature |={>} Engines |={~} Status |
 | Braced cell alignment | 3 | new |
