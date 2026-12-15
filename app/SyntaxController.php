@@ -26,7 +26,7 @@ final readonly class SyntaxController
     public function __invoke(): View
     {
         $source = Content::read('syntax.crv');
-        $tree = Carve::parse("= Release 0.2.1\n\nA *typed* tree.", positions: false);
+        $tree = Carve::parse("= Release 0.2.2\n\nA *typed* tree.", positions: false);
         [$heading, $paragraph] = $tree->children;
         if (! $heading instanceof Heading || ! $paragraph instanceof Paragraph) {
             throw new LogicException('The AST example must contain a heading and a paragraph.');

@@ -11,7 +11,7 @@ $pages = [
     'showcase' => [$root, 'Showcase'],
     'extensions' => [$root . 'extensions/', 'Extensions & options'],
     'code-lines' => [$root . 'code-lines/', 'Code lines'],
-    'syntax' => [$root . 'syntax/', 'Carve 0.2.1 syntax'],
+    'syntax' => [$root . 'syntax/', 'Carve 0.2.2 syntax'],
     'authoring' => [$root . 'authoring/', 'Authoring tools'],
     'console' => [$root . 'console/', 'Console'],
 ];

@@ -38,7 +38,7 @@ by GitHub Actions.
 |---|---|
 | `/` Showcase | The `<x-carve>` component; the four profiles side by side; HTML, Markdown, plain text and ANSI from one source; `renderWithReport()` warnings, profile violations and bounded losses; database-backed includes through a container-injected resolver (relative nested rows, `@shift:auto`, a CSV include narrowed with `@rows` and `@cols`, dependency tracking, revision-aware caching); source lines; Tempest Cache |
 | `/extensions` | Extensions given as an engine definition (`Navigation::headingNumbers()`), a container-resolved class (`App\Carve\DisclosureExtensions`), and enum-based adapter names (`Name::Tabs`, `Name::Mermaid`, `Name::Plantuml`, `Name::FencedRender`, `Name::Wikilinks`); `tempest_highlight` and `tempest-highlight-carve`; a `WikiLinkUrlTemplate` URL generator; `smartTypography`, `sourceLines`, `sections`, `mode`, `rawHtml`, `urlPolicy` and every `headingIds` value before and after; a per-call profile; `namedRenderers`; a typed host `text` writer in `writers` |
-| `/syntax` | Carve 0.2.1 syntax: snippets, the leaf extension line, typed metadata blocks, glued div names, long arrows preserved literally in code spans, and a contract 3.0 AST with core `id` fields |
+| `/syntax` | Carve 0.2.2 syntax: snippets, the leaf extension line, typed metadata blocks, glued div names, long arrows preserved literally in code spans, and a contract 3.0 AST with core `id` fields |
 | `/authoring` | `lint()` and `lintIncluded()`; `format()` with and without `alignTables`; `fromHtml()` and `fromMarkdown()`; the `ValidCarve` rule; a `CarveContent` model property; `strictLosses`; `IncludeOptions` depth, byte and warning limits with `suppressedWarnings` |
 | `/console` | Live runs of `carve:render`, `carve:lint`, `carve:fmt` and `carve:convert` |
 
@@ -51,7 +51,7 @@ the include resolver, so the include example also works during static
 deployment. `content/samples/` holds deliberately non-canonical input for the
 lint, format and import demos.
 
-The demo runs on the released tempest-carve 0.2.1, tempest-highlight-carve 0.2.1 and carve-php 0.2.1.
+The demo runs on the released tempest-carve 0.2.1, tempest-highlight-carve 0.2.1 and carve-php 0.2.2.
 
 ## Quality
 

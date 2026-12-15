@@ -9,7 +9,7 @@
         "php": "^8.5",
         "markup-carve/tempest-carve": "^0.2.1",
         "tempest/framework": "^3.0",
-        "markup-carve/carve-php": "^0.2.1",
+        "markup-carve/carve-php": "^0.2.2",
         "markup-carve/tempest-highlight-carve": "^0.2.1"
     },
     "require-dev": {
