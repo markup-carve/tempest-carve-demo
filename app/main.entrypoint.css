@@ -94,7 +94,9 @@ main { max-width: 1240px; margin: auto; padding: 0 max(5vw, 1.5rem); }
 .output-card { min-height: 240px; background: #dad7cf; border-radius: 14px; padding: 1.4rem; overflow: auto; }
 .output-card .preformatted { margin: 2rem 0 0; color: #35423d; font-size: .82rem; }
 .output-html { background: #fffdf7; }
-.output-html .carve { margin-top: 1.5rem; }
+.output-html .carve, .output-source .carve { margin-top: 1.5rem; }
+.output-source .carve { background: none; }
+.output-source .carve pre { padding-top: 2.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .output-html h1 { font-size: 1.5rem; }
 .output-terminal { background: #102d25; }
 .output-terminal .output-label { color: #d8ff65; }
@@ -189,5 +191,8 @@ footer { max-width: 1240px; margin: auto; padding: 2rem max(5vw, 1.5rem) 4rem; b
 .carve pre .hl-variable { color: #9be7c4; }
 .carve pre .hl-value, .carve pre .hl-number { color: #ffb38a; }
 .carve pre .hl-comment { color: #7f9a90; }
+.carve pre .hl-generic { color: #d8ff65; }
+.carve pre .hl-attribute { color: #c3d3cc; font-style: italic; }
+.carve pre .hl-operator { color: #ff9d8a; }
 .carve .diagram-drawn { margin: 1.2rem 0; padding: 1rem; background: #fff; border: 1px solid #d8d4c9; border-radius: 10px; text-align: center; overflow-x: auto; }
 .carve .diagram-drawn svg { max-width: 100%; height: auto; }
