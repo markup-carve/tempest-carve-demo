@@ -18,6 +18,6 @@ final class Release021Test extends IntegrationTestCase
             ->get('/code-lines')
             ->assertOk()
             ->assertSee('<code class="language-carve"><span class="hl-keyword">= Highlighted Carve</span>')
-            ->assertSee('tempest-highlight-carve 0.2.2');
+            ->assertSee('tempest-highlight-carve 0.2.3');
     }
 }

@@ -1623,16 +1623,16 @@
         },
         {
             "name": "markup-carve/tempest-highlight-carve",
-            "version": "0.2.2",
+            "version": "0.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/tempest-highlight-carve.git",
-                "reference": "f42c41e7089e6fd6a26622b14d3e80313d9e849c"
+                "reference": "ad9a35f8b61b9a100b0cc0ff66915a14390da594"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/tempest-highlight-carve/zipball/f42c41e7089e6fd6a26622b14d3e80313d9e849c",
-                "reference": "f42c41e7089e6fd6a26622b14d3e80313d9e849c",
+                "url": "https://api.github.com/repos/markup-carve/tempest-highlight-carve/zipball/ad9a35f8b61b9a100b0cc0ff66915a14390da594",
+                "reference": "ad9a35f8b61b9a100b0cc0ff66915a14390da594",
                 "shasum": ""
             },
             "require": {
@@ -1643,7 +1643,7 @@
                 "dealerdirect/phpcodesniffer-composer-installer": "*",
                 "php-collective/code-sniffer": "^0.6",
                 "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0",
+                "phpunit/phpunit": "^13.0",
                 "squizlabs/php_codesniffer": "^4.0"
             },
             "type": "library",
@@ -1680,7 +1680,7 @@
                 "issues": "https://github.com/markup-carve/tempest-highlight-carve/issues",
                 "source": "https://github.com/markup-carve/tempest-highlight-carve"
             },
-            "time": "2026-12-19T18:46:50+00:00"
+            "time": "2026-12-27T01:13:51+00:00"
         },
         {
             "name": "monolog/monolog",

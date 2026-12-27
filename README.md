@@ -52,7 +52,7 @@ the include resolver, so the include example also works during static
 deployment. `content/samples/` holds deliberately non-canonical input for the
 lint, format and import demos.
 
-The demo runs on the released tempest-carve 0.2.1, tempest-highlight-carve 0.2.2 and carve-php 0.2.2.
+The demo runs on the released tempest-carve 0.2.1, tempest-highlight-carve 0.2.3 and carve-php 0.2.2.
 
 ## Quality
 
