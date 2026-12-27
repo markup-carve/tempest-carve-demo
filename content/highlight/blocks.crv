@@ -1,0 +1,18 @@
+> A quote with *strong* text.
+
+{#upgrade .wide}
+::: tip
+Run the linter before you upgrade.
+:::
+
+{.example}
+```php
+echo $carve->render($source);
+```
+
+1. First step
+2. Second step
+
+***
+
+Text after a thematic break.

@@ -119,6 +119,7 @@
         </div>
         <div class="link-grid">
           <a class="link-card" href="extensions/"><strong>Extensions &amp; options</strong><span>Named and container-resolved extensions, rendering options, named renderers and a host writer.</span></a>
+          <a class="link-card" href="highlight/"><strong>Highlighting</strong><span>Carve source colored by <code>tempest-highlight-carve</code>, next to its rendered output.</span></a>
           <a class="link-card" href="authoring/"><strong>Authoring tools</strong><span>Lint, formatting, HTML and Markdown import, validation, model properties and include limits.</span></a>
           <a class="link-card" href="console/"><strong>Console</strong><span>The <code>carve:render</code>, <code>carve:lint</code>, <code>carve:fmt</code> and <code>carve:convert</code> commands.</span></a>
         </div>
