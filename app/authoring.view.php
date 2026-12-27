@@ -85,7 +85,7 @@
         <div class="section-heading">
           <p class="eyebrow">06 · Strict losses and include limits</p>
           <h2>Fail loudly, or stop early <a class="section-copy-link" href="#limits" data-copy-section-link aria-label="Copy link to Fail loudly, or stop early">#</a></h2>
-          <p><code>renderWithReport(strictLosses: true)</code> throws instead of dropping content. <code>IncludeOptions</code> narrows include depth, byte budget and the warning count; <code>suppressedWarnings</code> counts the warnings past the limit.</p>
+          <p><code>renderWithReport(strictLosses: true)</code> throws instead of dropping content. <code>IncludeOptions</code> narrows include depth, byte budget and the warning count; <code>suppressedWarnings</code> counts the warnings past the limit. The limit applies to the include expansion; an include that stays unresolved is also listed as an <code>include-unresolved</code> render loss.</p>
         </div>
         <p class="dependency-line">strictLosses: <span class="diagnostic-code" id="strict-losses">{{ $strictLosses }}</span></p>
         <table class="data-table">

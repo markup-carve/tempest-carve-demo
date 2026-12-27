@@ -61,7 +61,8 @@ final readonly class ShowcaseController
         $rendered = [];
 
         foreach ($profiles as [$profile, $purpose]) {
-            $renderer = CarveRenderer::safe(new CarveConfig(profile: $profile));
+            // The component preview of the same document owns the heading ids.
+            $renderer = CarveRenderer::safe(new CarveConfig(profile: $profile, headingIds: 'off'));
             $rendered[] = [
                 'name' => $profile->value,
                 'purpose' => $purpose,
