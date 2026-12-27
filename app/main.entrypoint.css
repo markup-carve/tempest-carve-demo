@@ -127,7 +127,7 @@ footer { max-width: 1240px; margin: auto; padding: 2rem max(5vw, 1.5rem) 4rem; b
 
 .nav-links a[aria-current="page"] { color: #d8ff65; }
 .hero-grid-single { grid-template-columns: 1fr; margin-top: 4.5rem; }
-.link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .link-card { display: flex; flex-direction: column; gap: .6rem; padding: 1.6rem; border-radius: 14px; background: #fffdf7; border: 1px solid #d6d2c6; text-decoration: none; box-shadow: 0 10px 30px #3b4b4414; }
 .link-card:hover { border-color: #176f56; }
 .link-card strong { font-size: 1.15rem; }

@@ -24,4 +24,13 @@ final class HighlightControllerTest extends IntegrationTestCase
             ->assertSee('<mark>highlight</mark>')
             ->assertSee('aria-current="page"');
     }
+
+    #[Test]
+    public function showcase_links_to_the_page(): void
+    {
+        $this->http
+            ->get('/')
+            ->assertOk()
+            ->assertSee('class="link-card" href="highlight/"');
+    }
 }
