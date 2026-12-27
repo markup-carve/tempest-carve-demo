@@ -1,5 +1,6 @@
 import { enhanceCodeBlocks } from './carve-code-blocks.js'
 import { drawDiagrams } from './carve-diagrams'
+import { fragmentTarget } from './fragment-target.js'
 
 enhanceCodeBlocks()
 void drawDiagrams()
@@ -8,7 +9,7 @@ const links = document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
 
 for (const link of links) {
 	link.addEventListener('click', (event) => {
-		const target = document.querySelector(link.hash)
+		const target = fragmentTarget(link.hash)
 
 		if (target) {
 			event.preventDefault()
