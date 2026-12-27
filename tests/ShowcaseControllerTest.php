@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests;
 
 use PHPUnit\Framework\Attributes\Test;
+use Tempest\View\View;
+use Tempest\View\ViewRenderer;
 
 /**
  * @internal
@@ -83,5 +85,16 @@ final class ShowcaseControllerTest extends IntegrationTestCase
             ->assertSee('<td>Terminal colors</td>')
             ->assertNotSee('<td>Markdown</td>')
             ->assertNotSee('<td>0.1.2</td>');
+    }
+
+    #[Test]
+    public function index_has_no_duplicate_ids(): void
+    {
+        $body = $this->http->get('/')->assertOk()->body;
+        $this->assertInstanceOf(View::class, $body);
+        $html = $this->container->get(ViewRenderer::class)->render($body);
+
+        preg_match_all('/\sid="([^"]+)"/', $html, $matches);
+        $this->assertSame([], array_values(array_diff_assoc($matches[1], array_unique($matches[1]))));
     }
 }
