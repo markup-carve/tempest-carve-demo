@@ -32,7 +32,7 @@ Line numbers only, counted from 1:
 {.line-numbers}
 ```sh
 composer require markup-carve/carve-php
-vendor/bin/carve render README.crv
+vendor/bin/carve render content/showcase.crv
 ```
 
 Carve source uses the separately released `tempest-highlight-carve` language:
