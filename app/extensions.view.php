@@ -77,7 +77,7 @@
         <div class="section-heading">
           <p class="eyebrow">05 · Output writers</p>
           <h2>Register a host writer <a class="section-copy-link" href="#writers" data-copy-section-link aria-label="Copy link to Register a host writer">#</a></h2>
-          <p>The <code>excerpt</code> renderer registers <code>App\Carve\ExcerptWriter</code> for the <code>text</code> target in <code>writers</code>, so <code>renderPlainText()</code> returns a one-line excerpt instead of the engine's plain-text export.</p>
+          <p>The <code>excerpt</code> renderer registers <code>App\Carve\ExcerptWriter</code> for the <code>text</code> target in <code>writers</code>, so <code>renderPlainText()</code> returns the engine's plain-text export shortened to one line.</p>
         </div>
         <div class="output-grid">
           <article class="output-card"><span class="output-label">renderPlainText() · engine export</span><div class="preformatted">{!! $excerpt['default'] !!}</div></article>
