@@ -35,6 +35,9 @@ function selectedLines(value, count) {
     return selected;
 }
 
+// A line break that ends the last line and opens no new one, also inside a token span.
+const FINAL_BREAK = /\n(?:<\/span>)*$/;
+
 function splitLines(html) {
     const lines = [];
     const open = [];
@@ -56,8 +59,7 @@ function splitLines(html) {
             current += token;
         }
     }
-    // A trailing line break ends the last line; it opens no new one.
-    if (!html.endsWith('\n')) {
+    if (!FINAL_BREAK.test(html)) {
         lines.push(current);
     }
     return lines;
@@ -77,11 +79,11 @@ function highlightKeepingCallouts(code, highlight) {
         markers[index] = match ? match[0] : '';
         return match ? line.slice(0, -match[0].length) : line;
     });
-    code.innerHTML = lines.join('\n') + (html.endsWith('\n') ? '\n' : '');
+    code.innerHTML = lines.join('\n') + (FINAL_BREAK.test(html) ? '\n' : '');
     highlight(code);
     const highlighted = code.innerHTML;
     code.innerHTML = splitLines(highlighted).map((line, index) => line + (markers[index] ?? '')).join('\n')
-        + (highlighted.endsWith('\n') ? '\n' : '');
+        + (FINAL_BREAK.test(highlighted) ? '\n' : '');
 }
 
 export function applyCodeLines(root) {

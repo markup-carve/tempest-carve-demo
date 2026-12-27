@@ -49,16 +49,14 @@ function numbered(html, lineStart) {
 test('copying numbered code keeps an authored blank last line', () => {
     assert.equal(codeText(numbered('A\n\n')), 'A\n');
     assert.equal(codeText(numbered('A\n')), 'A');
+    assert.equal(codeText(numbered('<span class="s">A\nB\n</span>')), 'A\nB');
+    assert.equal(codeText(numbered('<span class="s">A\n\n</span>')), 'A\n');
 });
 
 test('callout markers are not copied', () => {
-    const removed = [];
-    const code = {
-        dataset: {},
-        cloneNode: () => ({ textContent: 'a\n', querySelectorAll: (selector) => { removed.push(selector); return []; } }),
-    };
-    assert.equal(codeText(code), 'a');
-    assert.match(removed[0], /b\.callout/);
+    const clone = { parts: ['echo 1;', ' 1', '\n'], get textContent() { return this.parts.join(''); } };
+    clone.querySelectorAll = (selector) => (selector.includes('b.callout') ? [{ remove() { clone.parts.splice(1, 1); } }] : []);
+    assert.equal(codeText({ dataset: {}, cloneNode: () => clone }), 'echo 1;');
 });
 
 test('large line starts keep counting', () => {
