@@ -12,7 +12,7 @@ $pages = [
     'extensions' => [$root . 'extensions/', 'Extensions & options'],
     'code-lines' => [$root . 'code-lines/', 'Code lines'],
     'highlight' => [$root . 'highlight/', 'Highlighting'],
-    'syntax' => [$root . 'syntax/', 'Carve 0.2.2 syntax'],
+    'syntax' => [$root . 'syntax/', 'Carve 0.2.3 syntax'],
     'authoring' => [$root . 'authoring/', 'Authoring tools'],
     'console' => [$root . 'console/', 'Console'],
 ];
