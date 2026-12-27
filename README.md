@@ -57,6 +57,7 @@ The demo runs on the released tempest-carve 0.2.1, tempest-highlight-carve 0.2.1
 
 ```sh
 composer qa
+node --test tests/js/*.test.mjs
 npm run build
 php tempest static:generate --crawl
 ```

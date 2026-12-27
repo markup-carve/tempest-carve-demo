@@ -58,6 +58,9 @@ jobs:
       - name: Test PHP
         run: composer github:test
 
+      - name: Test browser scripts
+        run: node --test tests/js/*.test.mjs
+
       - name: Build frontend assets
         run: npm run build
 
