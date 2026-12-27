@@ -1,0 +1,12 @@
+{#release}
+= Carve 0.2
+
+Write /emphasis/, *strong*, {=highlights=} and `inline code`.
+See the [syntax guide](https://markup-carve.github.io/carve/) for more.[^1]
+
+%% Draft: check the wording before release.
+
+- [x] Update the parser
+- [ ] Publish the docs
+
+[^1]: The guide covers every construct.
