@@ -109,7 +109,7 @@
       <section class="section feature-strip">
         <article><span>06</span><h3>Source lines</h3><p>Supported blocks in the main preview carry a <code>data-source-line</code> anchor for scroll synchronization.</p></article>
         <article><span>07</span><h3>Content cache</h3><p>The configured renderer stores deterministic output by source, format, profile, options, extensions, and engine version.</p><p class="feature-note">Enabled through Tempest Cache with a one-hour expiration.</p></article>
-        <article><span>∞</span><h3>Safe by default</h3><p>Raw HTML is escaped in HTML and Markdown, omitted from plain text, and represented only as text in ANSI.</p></article>
+        <article><span>∞</span><h3>Safe by default</h3><p>Raw HTML is escaped in HTML and Markdown, and kept as text in plain text and ANSI.</p></article>
       </section>
       <section class="section feature-links" id="more">
         <div class="section-heading">
