@@ -61,16 +61,15 @@
         <div class="section-heading">
           <p class="eyebrow">05 · Theme</p>
           <h2>Token classes <a class="section-copy-link" href="#tokens" data-copy-section-link aria-label="Copy link to Token classes">#</a></h2>
-          <p>Any <code>tempest/highlight</code> theme works. Add a rule for <code>.hl-operator</code> if your theme has none.</p>
+          <p>Any <code>tempest/highlight</code> theme works.</p>
         </div>
         <div class="carve"><pre class="token-legend"><code><span class="hl-keyword">hl-keyword    </span>Headings and leaf extension names
 <span class="hl-generic">hl-generic    </span>Emphasis, strong and other inline marks
 <span class="hl-type">hl-type       </span>Links, images and footnotes
 <span class="hl-value">hl-value      </span>Inline code, math and task states
 <span class="hl-variable">hl-variable   </span>Mentions, ids and CSV fields
-<span class="hl-property">hl-property   </span>List, quote, table and caption markers
+<span class="hl-property">hl-property   </span>List, quote, table and caption markers, smart punctuation and CSV separators
 <span class="hl-attribute">hl-attribute  </span>Attribute blocks, insertions and deletions
-<span class="hl-operator">hl-operator   </span>Smart punctuation and CSV separators
 <span class="hl-comment">hl-comment    </span>Comments, fences and div openers</code></pre></div>
       </section>
 </x-demo-page>
