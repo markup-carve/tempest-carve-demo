@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use MarkupCarve\Tempest\CarveRenderer;
 use PHPUnit\Framework\Attributes\Test;
 use Tempest\View\View;
 use Tempest\View\ViewRenderer;
@@ -85,6 +86,22 @@ final class ShowcaseControllerTest extends IntegrationTestCase
             ->assertSee('<td>Terminal colors</td>')
             ->assertNotSee('<td>Markdown</td>')
             ->assertNotSee('<td>0.1.2</td>');
+    }
+
+    #[Test]
+    public function index_says_what_each_format_does_with_raw_html(): void
+    {
+        $carve = $this->container->get(CarveRenderer::class);
+        $source = "```=html\n<b>x</b>\n```";
+
+        $this->assertStringContainsString('&lt;b&gt;x&lt;/b&gt;', $carve->render($source));
+        $this->assertStringNotContainsString('<b>x</b>', $carve->renderMarkdown($source));
+        $this->assertSame("<b>x</b>\n", $carve->renderPlainText($source));
+        $this->assertStringContainsString('<b>x</b>', $carve->renderAnsi($source));
+        $this->http
+            ->get('/')
+            ->assertOk()
+            ->assertSee('Raw HTML is escaped in HTML and Markdown, and kept as text in plain text and ANSI.');
     }
 
     #[Test]
