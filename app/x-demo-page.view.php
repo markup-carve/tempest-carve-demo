@@ -12,7 +12,7 @@ $pages = [
     'extensions' => [$root . 'extensions/', 'Extensions & options'],
     'code-lines' => [$root . 'code-lines/', 'Code lines'],
     'highlight' => [$root . 'highlight/', 'Highlighting'],
-    'syntax' => [$root . 'syntax/', 'Carve 0.2.3 syntax'],
+    'syntax' => [$root . 'syntax/', 'Carve 0.2.4 syntax'],
     'authoring' => [$root . 'authoring/', 'Authoring tools'],
     'console' => [$root . 'console/', 'Console'],
 ];
@@ -27,7 +27,7 @@ $pages = [
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
   <title>{{ $title }}</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markup-carve/carve-css@0.2.1/src/carve.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markup-carve/carve-css@0.2.3/src/carve.css">
   <x-vite-tags />
 </head>
 <body>
